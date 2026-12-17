@@ -1,0 +1,18 @@
+---
+/**
+ * Renders text as one masked span per letter so each glyph can slide up
+ * from below its own clip box (preloader + hero wordmark).
+ * The visible text should be provided to assistive tech by the parent (aria-label).
+ */
+interface Props {
+  text: string;
+  class?: string;
+}
+
+const { text, class: className } = Astro.props;
+const chars = [...text];
+---
+
+<span class:list={["inline-block whitespace-nowrap", className]} aria-hidden="true">
+  {chars.map((c) => (c === " " ? " " : <span class="split-mask"><span class="split-letter" data-letter>{c}</span></span>))}
+</span>

@@ -1,5 +1,7 @@
 ---
 import "../styles/global.css";
+import Preloader from "../components/Preloader.astro";
+import Cursor from "../components/Cursor.astro";
 
 interface Props {
   title?: string;
@@ -25,8 +27,34 @@ const {
       href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Climate+Crisis:YEAR@1979..2050&family=Inter:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
+    <!-- Decide the motion mode before first paint so nothing flashes. -->
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          root.classList.add("reduced-motion");
+          return;
+        }
+        root.classList.add("js-anim");
+        try {
+          if (sessionStorage.getItem("ts-preloaded")) root.classList.add("skip-preloader");
+        } catch (e) {}
+        if (!root.classList.contains("skip-preloader") && "scrollRestoration" in history) {
+          history.scrollRestoration = "manual";
+        }
+        // Safety net: if the animation bundle never boots, show the static page.
+        setTimeout(function () {
+          if (!root.classList.contains("anim-init")) root.classList.add("anim-fallback");
+        }, 6000);
+      })();
+    </script>
   </head>
   <body class="min-h-screen">
+    <Preloader />
+    <Cursor />
     <slot />
+    <script>
+      import "../scripts/animations/main";
+    </script>
   </body>
 </html>

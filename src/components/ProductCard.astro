@@ -14,30 +14,36 @@ interface Props {
 const { product } = Astro.props;
 ---
 
-<a href={product.href} id={product.id} class="group flex min-w-0 flex-col">
-  <div class="aspect-[335/433] overflow-hidden">
-    <Image
-      src={product.image}
-      alt={product.alt}
-      widths={[360, 480, 720, 960]}
-      sizes="(min-width: 1280px) 24vw, (min-width: 640px) 50vw, 100vw"
-      class="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-    />
-  </div>
+<!-- [data-card] is the scroll trigger; [data-card-inner] is what moves. -->
+<a href={product.href} id={product.id} class="group block min-w-0" data-card data-cursor="text">
+  <div class="flex flex-col" data-card-inner data-anim>
+    <div class="relative aspect-[335/433] overflow-hidden">
+      <!-- Hover zoom uses the `scale` property so it never fights GSAP's `transform`. -->
+      <Image
+        src={product.image}
+        alt={product.alt}
+        widths={[360, 480, 720, 960]}
+        sizes="(min-width: 1280px) 24vw, (min-width: 640px) 50vw, 100vw"
+        class="size-full object-cover transition-[scale] duration-500 ease-(--ease-in-out-extreme) group-hover:scale-[1.03]"
+        data-reveal-img
+      />
+      <div class="absolute inset-0 bg-veil" data-cover></div>
+    </div>
 
-  <div class="flex flex-wrap items-center justify-between gap-x-2 pt-3 font-serif text-base">
-    <h2 class="font-normal">{product.name}</h2>
-    <p class="flex gap-2">
-      <span>{product.price}</span>
-      {
-        product.compareAt && (
-          <s class="text-pink/50 [text-decoration-skip-ink:none]">
-            <span class="sr-only">Was </span>
-            {product.compareAt}
-          </s>
-        )
-      }
-    </p>
+    <div class="flex flex-wrap items-center justify-between gap-x-2 pt-3 font-serif text-base">
+      <h2 class="font-normal">{product.name}</h2>
+      <p class="flex gap-2">
+        <span>{product.price}</span>
+        {
+          product.compareAt && (
+            <s class="text-pink/50 [text-decoration-skip-ink:none]">
+              <span class="sr-only">Was </span>
+              {product.compareAt}
+            </s>
+          )
+        }
+      </p>
+    </div>
+    <Tag label={product.tag} />
   </div>
-  <Tag label={product.tag} />
 </a>
