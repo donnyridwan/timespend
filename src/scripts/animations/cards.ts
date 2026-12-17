@@ -1,5 +1,6 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { revealImage } from "./reveal";
 
 /**
  * Cards rise into place as they enter the viewport (batched + staggered), and each
@@ -9,9 +10,11 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
  */
 export function initCards() {
   const cards = gsap.utils.toArray<HTMLElement>("[data-card]");
-  const inners = cards.map((card) => card.querySelector<HTMLElement>("[data-card-inner]") ?? card);
+  const innerOf = (card: Element) => card.querySelector<HTMLElement>("[data-card-inner]") ?? (card as HTMLElement);
 
-  gsap.set(inners, { autoAlpha: 0, y: "75%" });
+  if (!cards.length) return { start() {} };
+
+  gsap.set(cards.map(innerOf), { autoAlpha: 0, y: "75%" });
 
   return {
     /** @param firstDelay delay for the batch already on screen when the intro starts */
@@ -24,24 +27,11 @@ export function initCards() {
         onEnter: (batch) => {
           const delay = isFirstBatch ? firstDelay : 0;
           isFirstBatch = false;
-          const batchInners = batch.map((card) => card.querySelector<HTMLElement>("[data-card-inner]") ?? card);
 
-          gsap.to(batchInners, { autoAlpha: 1, y: "0%", duration: 1.2, delay, ease: "expo.out", stagger: 0.08 });
+          gsap.to(batch.map(innerOf), { autoAlpha: 1, y: "0%", duration: 1.2, delay, ease: "expo.out", stagger: 0.08 });
           batch.forEach((card, i) => revealImage(card, delay + i * 0.08));
         },
       });
     },
   };
-}
-
-function revealImage(card: Element, itemDelay: number) {
-  const veil = card.querySelector<HTMLElement>("[data-cover]");
-  const img = card.querySelector<HTMLElement>("[data-reveal-img]");
-  if (!veil || !img) return;
-
-  gsap
-    .timeline({ onComplete: () => veil.remove() })
-    .to(veil, { xPercent: 100, duration: 0.8, ease: "expo.out", delay: itemDelay })
-    .from(img, { scale: 1.4, xPercent: -50, duration: 0.8, ease: "expo.out" }, "<")
-    .timeScale(0.85);
 }

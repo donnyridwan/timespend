@@ -1,0 +1,40 @@
+---
+import ProductCard from "../ProductCard.astro";
+import { productHref, type Product } from "../../data/products";
+
+interface Props {
+  pairing: NonNullable<Product["pairing"]>;
+  paired: Product;
+}
+
+const { pairing, paired } = Astro.props;
+---
+
+<section class="px-4 pb-24 sm:px-6 lg:pb-40">
+  <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-pink pb-6">
+    <h2 class="font-display font-year-1979 text-[28px] leading-none uppercase sm:text-[36px] lg:text-[44px]">
+      Complete the look
+    </h2>
+    <a href="/#shop" class="link-hover font-sans text-base font-medium" data-selected>Shop all →</a>
+  </div>
+
+  <div class="grid gap-8 pt-8 sm:grid-cols-[minmax(0,325px)_1fr] sm:gap-6">
+    <ProductCard product={paired} variant="sans" sizes="(min-width: 640px) 325px, 100vw" />
+
+    <div class="flex flex-col items-start gap-4 font-sans sm:pl-6">
+      <p class="text-xs font-bold tracking-[0.6px] uppercase">Pairs with</p>
+      <p class="max-w-[460px] text-2xl leading-[30px] font-semibold sm:text-[28px] sm:leading-[34px]">
+        {pairing.headline}
+      </p>
+      <p class="max-w-[440px] text-base leading-[25px]">{pairing.body}</p>
+      <div class="pt-2">
+        <a
+          href={productHref(pairing.slug)}
+          class="inline-block border-[1.5px] border-pink px-6 py-4 text-sm font-bold tracking-[0.7px] uppercase transition-colors duration-300 hover:bg-pink hover:text-ink"
+        >
+          {pairing.cta}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

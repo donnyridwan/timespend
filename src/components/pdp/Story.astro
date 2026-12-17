@@ -1,0 +1,43 @@
+---
+import type { Product } from "../../data/products";
+
+interface Props {
+  story: Product["story"];
+}
+
+const { story } = Astro.props;
+const label = "font-sans text-xs font-bold tracking-[0.6px] uppercase";
+---
+
+<section class="px-4 pb-24 sm:px-6 lg:pb-[140px]">
+  <div class="h-[3px] origin-left bg-pink sm:h-[5px]" data-reveal-rule></div>
+
+  <div class:list={[label, "flex justify-between gap-4 pt-5"]}>
+    <p>The story</p>
+    <p class="text-right">{story.label}</p>
+  </div>
+
+  <!-- 104px across 1392px in Figma -->
+  <div class="@container pt-10 lg:pt-12">
+    <p class="font-display font-year-1979 text-[12cqi] leading-[0.92] uppercase md:text-[7.47cqi]" data-reveal-lines data-anim>
+      {story.statement}
+    </p>
+  </div>
+
+  <div class="grid gap-6 pt-10 md:grid-cols-[698fr_670fr] lg:pt-12">
+    <p class={label}>Why we made it</p>
+    <p class="max-w-[620px] font-sans text-lg leading-[28px] font-medium sm:text-xl sm:leading-[30px]">{story.intro}</p>
+  </div>
+
+  <div class="grid gap-x-6 gap-y-10 pt-16 sm:grid-cols-2 lg:grid-cols-4 lg:pt-24">
+    {
+      story.features.map((feature, i) => (
+        <div class="flex flex-col gap-3 border-t border-pink pt-4">
+          <p class="font-display font-year-1979 text-[28px]">{String(i + 1).padStart(2, "0")}</p>
+          <p class="font-sans text-lg font-bold">{feature.title}</p>
+          <p class="font-sans text-[15px] leading-[22px] text-pink/85">{feature.body}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>

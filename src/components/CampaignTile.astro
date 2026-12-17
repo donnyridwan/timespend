@@ -33,6 +33,8 @@ const { image, alt, badge, ctaLabel, ctaHref, title, meta, tag, class: className
         data-reveal-img
       />
       <div class="absolute inset-0 z-[1] bg-veil" data-cover></div>
+      <!-- Whole photo opens the PDP; the CTA below is the accessible link. -->
+      <a href={ctaHref} class="absolute inset-0 z-[1]" tabindex="-1" aria-hidden="true" data-cursor="text"></a>
 
       <span
         class="absolute top-4 left-4 z-[2] rounded-full bg-ink px-3 py-[7px] font-sans text-xs font-bold tracking-[0.72px] whitespace-nowrap uppercase sm:top-5 sm:left-5"

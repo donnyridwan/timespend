@@ -2,20 +2,30 @@
 /**
  * Product card for the Time $pent store grid:
  * 3:4 image, name, sale price + compare-at price, category tag.
+ * Links to the product detail page.
  */
 import { Image } from "astro:assets";
-import type { Product } from "../data/products";
+import { formatPrice, productHref, type Product } from "../data/products";
 import Tag from "./Tag.astro";
 
 interface Props {
   product: Product;
+  /** "serif" on the home grid, "sans" in the PDP "Complete the look" row (per Figma). */
+  variant?: "serif" | "sans";
+  sizes?: string;
+  class?: string;
 }
 
-const { product } = Astro.props;
+const {
+  product,
+  variant = "serif",
+  sizes = "(min-width: 1280px) 24vw, (min-width: 640px) 50vw, 100vw",
+  class: className,
+} = Astro.props;
 ---
 
 <!-- [data-card] is the scroll trigger; [data-card-inner] is what moves. -->
-<a href={product.href} id={product.id} class="group block min-w-0" data-card data-cursor="text">
+<a href={productHref(product.slug)} class:list={["group block min-w-0", className]} data-card data-cursor="text">
   <div class="flex flex-col" data-card-inner data-anim>
     <div class="relative aspect-[335/433] overflow-hidden">
       <!-- Hover zoom uses the `scale` property so it never fights GSAP's `transform`. -->
@@ -23,22 +33,27 @@ const { product } = Astro.props;
         src={product.image}
         alt={product.alt}
         widths={[360, 480, 720, 960]}
-        sizes="(min-width: 1280px) 24vw, (min-width: 640px) 50vw, 100vw"
+        sizes={sizes}
         class="size-full object-cover transition-[scale] duration-500 ease-(--ease-in-out-extreme) group-hover:scale-[1.03]"
         data-reveal-img
       />
       <div class="absolute inset-0 bg-veil" data-cover></div>
     </div>
 
-    <div class="flex flex-wrap items-center justify-between gap-x-2 pt-3 font-serif text-base">
-      <h2 class="font-normal">{product.name}</h2>
+    <div
+      class:list={[
+        "flex flex-wrap items-center justify-between gap-x-2 pt-3 text-base",
+        variant === "serif" ? "font-serif" : "font-sans font-medium",
+      ]}
+    >
+      <h2>{product.name}</h2>
       <p class="flex gap-2">
-        <span>{product.price}</span>
+        <span>{formatPrice(product.price)}</span>
         {
           product.compareAt && (
-            <s class="text-pink/50 [text-decoration-skip-ink:none]">
+            <s class:list={["text-pink/50 [text-decoration-skip-ink:none]", variant === "sans" && "font-normal"]}>
               <span class="sr-only">Was </span>
-              {product.compareAt}
+              {formatPrice(product.compareAt)}
             </s>
           )
         }

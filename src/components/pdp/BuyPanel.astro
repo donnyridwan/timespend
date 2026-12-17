@@ -1,0 +1,148 @@
+---
+import { formatPrice, savePercent, type Product } from "../../data/products";
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const save = savePercent(product);
+const reassurance = ["Secure checkout", "Ships in protective packaging", "Easy size exchanges"];
+---
+
+<!-- @container: the title scales with the panel width (72px at 588px, per Figma). -->
+<div class="@container min-w-0" data-pdp data-price={product.price}>
+  <a href="/#shop" class="link-hover font-sans text-[13px] font-medium">← Back to shop</a>
+
+  <p class="pt-7 font-sans text-xs font-bold tracking-[0.72px] whitespace-pre-wrap uppercase">{product.eyebrow}</p>
+
+  <h1
+    class="pt-3 font-display font-year-1979 text-[min(12.2cqi,72px)] leading-[0.95] uppercase"
+    data-reveal-lines
+    data-anim
+  >
+    {product.name}
+  </h1>
+
+  <!-- Price -->
+  <div class="flex flex-wrap items-center gap-x-3.5 gap-y-2 pt-5 font-sans">
+    <p class="text-[28px] font-semibold sm:text-[32px]">{formatPrice(product.price)}</p>
+    {
+      product.compareAt && (
+        <s class="text-xl text-pink/50 [text-decoration-skip-ink:none] sm:text-[22px]">
+          <span class="sr-only">Was </span>
+          {formatPrice(product.compareAt)}
+        </s>
+      )
+    }
+    {
+      save > 0 && (
+        <span class="rounded-full bg-pink px-2.5 py-[5px] text-xs font-bold tracking-[0.48px] text-ink uppercase">
+          Save {save}%
+        </span>
+      )
+    }
+  </div>
+
+  <!-- Copy -->
+  <div class="flex flex-col gap-3 pt-7 pb-8 font-sans">
+    <p class="text-xl leading-[28px] font-semibold sm:text-[22px]">{product.headline}</p>
+    <p class="max-w-[520px] text-base leading-[25px]">{product.description}</p>
+  </div>
+
+  <!-- Color -->
+  <div class="flex items-center justify-between gap-4 border-y border-pink py-[18px] font-sans text-[15px]">
+    <p class="font-medium">Color</p>
+    <p class="text-right">{product.color}</p>
+  </div>
+
+  <!-- Size -->
+  <div class="flex flex-col gap-3.5 border-b border-pink pt-[18px] pb-5 font-sans">
+    <div class="flex items-start justify-between">
+      <p class="text-[15px] font-medium" id="size-label">Size</p>
+      <a href="#fit-sizing" class="link-hover text-[13px]" data-selected data-size-guide>Size guide</a>
+    </div>
+    <div class="grid grid-cols-5 gap-2 sm:flex sm:gap-2.5" role="radiogroup" aria-labelledby="size-label">
+      {
+        product.sizes.map((size) => (
+          <label class="grid h-[46px] w-full cursor-pointer place-items-center sm:w-16 border border-pink text-sm font-semibold transition-[background-color,color,box-shadow] duration-300 ease-in-out hover:ring-1 hover:ring-pink has-checked:bg-pink has-checked:text-ink has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-pink has-disabled:cursor-not-allowed has-disabled:opacity-40 has-disabled:hover:ring-0">
+            <input
+              type="radio"
+              name="size"
+              value={size.label}
+              class="sr-only"
+              checked={size.label === product.defaultSize}
+              disabled={size.soldOut}
+            />
+            <span class:list={[size.soldOut && "line-through decoration-2"]}>{size.label}</span>
+            {size.soldOut && <span class="sr-only">(sold out)</span>}
+          </label>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Quantity -->
+  <div class="flex items-center justify-between border-b border-pink py-[18px] font-sans">
+    <p class="text-[15px] font-medium" id="qty-label">Quantity</p>
+    <div class="flex items-center gap-7" role="group" aria-labelledby="qty-label">
+      <button
+        type="button"
+        class="text-2xl leading-none transition duration-100 hover:opacity-80 active:scale-90 disabled:pointer-events-none disabled:opacity-45"
+        aria-label="Decrease quantity"
+        data-qty-dec
+        disabled>−</button
+      >
+      <output class="min-w-[2ch] text-center text-lg font-medium tabular-nums" aria-live="polite" data-qty>1</output>
+      <button
+        type="button"
+        class="text-2xl leading-none transition duration-100 hover:opacity-80 active:scale-90 disabled:pointer-events-none disabled:opacity-45"
+        aria-label="Increase quantity"
+        data-qty-inc>+</button
+      >
+    </div>
+  </div>
+
+  <!-- CTAs -->
+  <div class="flex flex-col gap-3 pt-7 font-sans text-[15px] font-bold tracking-[0.75px] uppercase">
+    <button
+      type="button"
+      class="w-full bg-pink py-5 text-ink uppercase transition-opacity duration-300 hover:opacity-90"
+      data-add-to-bag
+    >
+      <span data-add-label>Add to bag — <span data-total>{formatPrice(product.price)}</span></span>
+    </button>
+    <button
+      type="button"
+      class="w-full border-[1.5px] border-pink py-5 uppercase transition-colors duration-300 hover:bg-pink hover:text-ink"
+      data-buy-now
+    >
+      Buy it now
+    </button>
+    <p class="pt-1 pb-9 text-xs font-normal tracking-normal text-pink/70 normal-case">
+      {reassurance.map((item, i) => (i === 0 ? item : <>{"  ·  "}{item}</>))}
+    </p>
+  </div>
+
+  <!-- Accordions (native <details>, Details open by default) -->
+  <div class="font-sans">
+    {
+      product.accordions.map((item, i) => (
+        <details id={item.id} open={item.open} class:list={["group border-b border-pink", i === 0 && "border-t"]}>
+          <summary class="flex cursor-pointer list-none items-center justify-between py-[18px] [&::-webkit-details-marker]:hidden">
+            <span class="text-[13px] font-bold tracking-[0.65px] uppercase">{item.title}</span>
+            <span class="text-xl leading-none" aria-hidden="true">
+              <span class="group-open:hidden">+</span>
+              <span class="hidden group-open:inline">−</span>
+            </span>
+          </summary>
+          <div class="-mt-1 flex flex-col gap-2 pb-[18px] text-[15px] leading-[22px]">
+            {item.lines.map((line) => (
+              <p>{line}</p>
+            ))}
+          </div>
+        </details>
+      ))
+    }
+  </div>
+</div>

@@ -1,0 +1,73 @@
+---
+const columns = [
+  [
+    { label: "Shop", href: "/#shop" },
+    { label: "Catalog", href: "/#catalog" },
+    { label: "Contact", href: "/#contact" },
+  ],
+  [
+    { label: "Shipping & Returns", href: "/#shipping" },
+    { label: "Privacy Policy", href: "/#privacy" },
+    { label: "Terms of Service", href: "/#terms" },
+  ],
+];
+---
+
+<footer class="px-4 pb-10 sm:px-6">
+  <div class="h-[3px] origin-left bg-pink sm:h-[5px]" data-reveal-rule></div>
+
+  <!-- 72px / 150px across 1392px in Figma; sized to the container on every screen. -->
+  <div class="@container">
+    <div class="flex flex-col gap-6 pt-6 font-display font-year-1979 whitespace-nowrap md:flex-row md:items-start md:justify-between">
+      <p class="text-[8.5cqi] leading-none md:text-[5.17cqi]">TIME IS MONEY.<br />SPEND IT WELL.</p>
+      <p class="text-[24cqi] leading-none md:text-[10.78cqi]">©26</p>
+    </div>
+  </div>
+
+  <div class="border-b border-pink pt-16 pb-5 lg:pt-40">
+    <p class="max-w-[760px] font-sans text-lg leading-[28px] font-medium sm:text-xl sm:leading-[30px]">
+      Time $pent is a streetwear label for the ones who move with intention. Limited drops, statement details, zero
+      wasted time.
+    </p>
+  </div>
+
+  <div
+    class="grid grid-cols-2 gap-x-6 gap-y-8 pt-6 font-sans text-[13px] lg:grid-cols-[325fr_237.75fr_237.75fr_519.5fr]"
+  >
+    <div class="col-span-2 flex flex-col gap-3 lg:col-span-1">
+      <a href="/" class="font-display font-year-1979 text-[22px]" aria-label="Time $pent home">T$</a>
+      <p class="text-pink/70">All rights reserved © 2026</p>
+    </div>
+
+    {
+      columns.map((links) => (
+        <ul class="flex flex-col items-start gap-3 font-semibold">
+          {links.map((link) => (
+            <li>
+              <a href={link.href} class="link-hover">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ))
+    }
+
+    <div class="col-span-2 flex flex-col gap-3 lg:col-span-1">
+      <label for="newsletter-email" class="text-xs font-bold tracking-[0.6px] uppercase">Early access to the next drop</label>
+      <!-- Not wired to a mailing-list provider yet: submit is intercepted in scripts/site.ts -->
+      <form class="flex items-center justify-between gap-4 border-b border-pink py-3.5" data-newsletter>
+        <input
+          id="newsletter-email"
+          type="email"
+          name="email"
+          required
+          autocomplete="email"
+          placeholder="Your email"
+          class="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-pink/50"
+        />
+        <button type="submit" class="text-sm font-bold tracking-[0.7px] uppercase">Join →</button>
+      </form>
+    </div>
+  </div>
+</footer>

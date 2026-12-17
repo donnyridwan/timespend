@@ -1,0 +1,47 @@
+---
+import { Image } from "astro:assets";
+import type { GalleryImage } from "../../data/products";
+
+interface Props {
+  images: GalleryImage[];
+}
+
+const { images } = Astro.props;
+const single = images.length === 1;
+---
+
+<!--
+  mobile/tablet : swipeable row (scroll-snap), next photo peeks in
+  lg            : Figma layout — full / pair / full, all 3:4
+-->
+<div
+  class="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 [scrollbar-width:none] sm:-mx-6 sm:gap-4 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-2 lg:gap-6 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden"
+  aria-label="Product photos"
+  role="region"
+  tabindex="0"
+>
+  {
+    images.map((item, i) => (
+      <figure
+        class:list={[
+          "relative aspect-[3/4] shrink-0 snap-start overflow-hidden lg:w-auto",
+          single ? "w-full" : "w-[85%] sm:w-[60%] md:w-[45%]",
+          (item.span === "full" || single) && "lg:col-span-2",
+        ]}
+        data-reveal
+      >
+        <Image
+          src={item.image}
+          alt={item.alt}
+          widths={[480, 768, 1080, 1560]}
+          sizes={item.span === "full" ? "(min-width: 1024px) 55vw, 85vw" : "(min-width: 1024px) 27vw, 85vw"}
+          loading={i === 0 ? "eager" : "lazy"}
+          fetchpriority={i === 0 ? "high" : "auto"}
+          class="size-full object-cover"
+          data-reveal-img
+        />
+        <div class="absolute inset-0 bg-veil" data-cover />
+      </figure>
+    ))
+  }
+</div>

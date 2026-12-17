@@ -7,10 +7,10 @@ interface Props {
 const { bagCount = 0, current = "Shop" } = Astro.props;
 
 const links = [
-  { label: "Shop", href: "#shop" },
-  { label: "Catalog", href: "#catalog" },
-  { label: "Contact", href: "#contact" },
-  { label: "Account", href: "#account" },
+  { label: "Shop", href: "/#shop" },
+  { label: "Catalog", href: "/#catalog" },
+  { label: "Contact", href: "/#contact" },
+  { label: "Account", href: "/#account" },
 ];
 ---
 
@@ -36,13 +36,13 @@ const links = [
             </li>
           ))
         }
-        <li><a href="#bag" class="link-hover">Bag ({bagCount})</a></li>
+        <li><a href="/#bag" class="link-hover">Bag (<span data-bag-count>{bagCount}</span>)</a></li>
       </ul>
     </nav>
 
     <!-- Mobile: bag + menu toggle -->
     <div class="flex items-center gap-5 font-sans text-[15px] font-medium md:hidden">
-      <a href="#bag">Bag ({bagCount})</a>
+      <a href="/#bag">Bag (<span data-bag-count>{bagCount}</span>)</a>
       <button
         type="button"
         class="group -mr-2 flex size-9 flex-col items-center justify-center gap-1.5"
@@ -85,7 +85,7 @@ const links = [
         ))
       }
       <li class="overflow-hidden">
-        <a href="#bag" class="link-hover" data-menu-item>Bag ({bagCount})</a>
+        <a href="/#bag" class="link-hover" data-menu-item>Bag (<span data-bag-count>{bagCount}</span>)</a>
       </li>
     </ul>
   </nav>
@@ -94,7 +94,7 @@ const links = [
     class="flex items-end justify-between font-serif text-xs tracking-[0.48px] uppercase"
     data-menu-footer
   >
-    <a href="#shipping" class="link-hover">Shipping &amp; returns</a>
+    <a href="/#shipping" class="link-hover">Shipping &amp; returns</a>
     <p>© 2026</p>
   </div>
 </div>
