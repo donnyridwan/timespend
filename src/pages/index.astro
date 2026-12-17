@@ -1,0 +1,42 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navigation from "../components/Navigation.astro";
+import Hero from "../components/Hero.astro";
+import InfoRow from "../components/InfoRow.astro";
+import CampaignTile from "../components/CampaignTile.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { featuredProducts } from "../data/products";
+import campaign from "../assets/campaign.png";
+---
+
+<Layout>
+  <Navigation bagCount={0} current="Shop" />
+
+  <main class="flex flex-col px-4 pb-12 sm:px-6 lg:pb-[72px]">
+    <Hero />
+    <InfoRow />
+
+    <!--
+      mobile : stacked
+      sm     : campaign full width, products 2-up
+      xl     : 674 / 335 / 335 (Figma @ 1440)
+    -->
+    <section
+      id="shop"
+      class="grid grid-cols-1 items-start gap-x-6 gap-y-8 pt-10 sm:grid-cols-2 lg:pt-12 xl:grid-cols-[674fr_335fr_335fr]"
+    >
+      <CampaignTile
+        class="sm:col-span-2 xl:col-span-1"
+        image={campaign}
+        alt="Model wearing the Timeless Satin hoodie with a clock graphic on the back"
+        badge="New drop"
+        ctaLabel="Shop Timeless Satin"
+        ctaHref="#timeless-satin"
+        title="Campaign — “Timeless”"
+        meta="Drop 01 / 2026"
+        tag="Lookbook"
+      />
+      {featuredProducts.map((product) => <ProductCard product={product} />)}
+    </section>
+  </main>
+</Layout>

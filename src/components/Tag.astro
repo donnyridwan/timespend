@@ -1,0 +1,14 @@
+---
+import dot from "../assets/dot.svg";
+
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<div class="flex items-center gap-1.5 pt-1.5 font-sans text-[11px] font-semibold tracking-[0.44px] whitespace-nowrap uppercase">
+  <img src={dot.src} width="8" height="8" alt="" class="shrink-0" />
+  <span>{label}</span>
+</div>

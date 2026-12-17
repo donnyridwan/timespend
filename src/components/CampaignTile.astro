@@ -1,0 +1,53 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import Tag from "./Tag.astro";
+
+interface Props {
+  image: ImageMetadata;
+  alt: string;
+  badge: string;
+  ctaLabel: string;
+  ctaHref: string;
+  title: string;
+  meta: string;
+  tag: string;
+  class?: string;
+}
+
+const { image, alt, badge, ctaLabel, ctaHref, title, meta, tag, class: className } = Astro.props;
+---
+
+<article class:list={["flex min-w-0 flex-col", className]}>
+  <div class="relative aspect-[4/5] overflow-hidden sm:aspect-[674/560]">
+    <Image
+      src={image}
+      alt={alt}
+      widths={[480, 768, 1024, 1280]}
+      sizes="(min-width: 1280px) 47vw, 100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="absolute inset-0 size-full object-cover"
+    />
+
+    <span
+      class="absolute top-4 left-4 rounded-full bg-ink px-3 py-[7px] font-sans text-xs font-bold tracking-[0.72px] whitespace-nowrap uppercase sm:top-5 sm:left-5"
+    >
+      ● {badge}
+    </span>
+
+    <a
+      href={ctaHref}
+      class="group absolute bottom-4 left-4 flex items-center gap-2.5 bg-ink px-5 py-3.5 font-sans font-bold whitespace-nowrap transition-colors hover:bg-pink hover:text-ink sm:bottom-5 sm:left-5 sm:px-6 sm:py-4"
+    >
+      <span class="text-[13px] tracking-[0.56px] uppercase sm:text-sm">{ctaLabel}</span>
+      <span class="text-base transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+    </a>
+  </div>
+
+  <div class="flex flex-wrap items-start justify-between gap-x-3 pt-3 font-serif text-base">
+    <p>{title}</p>
+    <p class="text-pink/60">{meta}</p>
+  </div>
+  <Tag label={tag} />
+</article>

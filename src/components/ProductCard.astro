@@ -1,0 +1,43 @@
+---
+/**
+ * Product card for the Time $pent store grid:
+ * 3:4 image, name, sale price + compare-at price, category tag.
+ */
+import { Image } from "astro:assets";
+import type { Product } from "../data/products";
+import Tag from "./Tag.astro";
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+---
+
+<a href={product.href} id={product.id} class="group flex min-w-0 flex-col">
+  <div class="aspect-[335/433] overflow-hidden">
+    <Image
+      src={product.image}
+      alt={product.alt}
+      widths={[360, 480, 720, 960]}
+      sizes="(min-width: 1280px) 24vw, (min-width: 640px) 50vw, 100vw"
+      class="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+    />
+  </div>
+
+  <div class="flex flex-wrap items-center justify-between gap-x-2 pt-3 font-serif text-base">
+    <h2 class="font-normal">{product.name}</h2>
+    <p class="flex gap-2">
+      <span>{product.price}</span>
+      {
+        product.compareAt && (
+          <s class="text-pink/50 [text-decoration-skip-ink:none]">
+            <span class="sr-only">Was </span>
+            {product.compareAt}
+          </s>
+        )
+      }
+    </p>
+  </div>
+  <Tag label={product.tag} />
+</a>

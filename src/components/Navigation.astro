@@ -1,0 +1,102 @@
+---
+interface Props {
+  bagCount?: number;
+  current?: string;
+}
+
+const { bagCount = 0, current = "Shop" } = Astro.props;
+
+const links = [
+  { label: "Shop", href: "#shop" },
+  { label: "Catalog", href: "#catalog" },
+  { label: "Contact", href: "#contact" },
+  { label: "Account", href: "#account" },
+];
+---
+
+<header class="relative px-4 pt-5 pb-4 sm:px-6 sm:pt-7 sm:pb-5" data-nav>
+  <div class="flex items-center justify-between whitespace-nowrap">
+    <a href="/" class="font-display font-year-1979 text-[22px] sm:text-[26px]" aria-label="Time $pent home">
+      T$
+    </a>
+
+    <!-- Desktop / tablet links -->
+    <nav aria-label="Main" class="hidden md:block">
+      <ul class="flex items-center gap-6 font-sans text-base font-medium lg:gap-10 lg:text-lg">
+        {
+          links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                aria-current={link.label === current ? "page" : undefined}
+                class="underline-offset-auto hover:underline aria-[current=page]:underline"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+        <li><a href="#bag" class="hover:underline">Bag ({bagCount})</a></li>
+      </ul>
+    </nav>
+
+    <!-- Mobile: bag + menu toggle -->
+    <div class="flex items-center gap-5 font-sans text-[15px] font-medium md:hidden">
+      <a href="#bag">Bag ({bagCount})</a>
+      <button
+        type="button"
+        class="group flex size-9 flex-col items-center justify-center gap-1.5 -mr-2"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+        data-nav-toggle
+      >
+        <span class="sr-only">Menu</span>
+        <span class="h-0.5 w-5 bg-pink transition-transform group-aria-expanded:translate-y-1 group-aria-expanded:rotate-45"></span>
+        <span class="h-0.5 w-5 bg-pink transition-transform group-aria-expanded:-translate-y-1 group-aria-expanded:-rotate-45"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu panel -->
+  <nav
+    id="mobile-menu"
+    aria-label="Main mobile"
+    class="absolute inset-x-0 top-full z-20 hidden bg-ink px-4 pb-6 shadow-[0_24px_40px_rgba(0,0,0,0.6)] sm:px-6 md:hidden"
+    data-nav-panel
+  >
+    <ul class="flex flex-col border-t-2 border-pink font-sans text-2xl font-medium">
+      {
+        links.map((link) => (
+          <li class="border-b border-pink/30">
+            <a
+              href={link.href}
+              aria-current={link.label === current ? "page" : undefined}
+              class="block py-3 aria-[current=page]:underline"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-nav]").forEach((nav) => {
+    const toggle = nav.querySelector<HTMLButtonElement>("[data-nav-toggle]");
+    const panel = nav.querySelector<HTMLElement>("[data-nav-panel]");
+    if (!toggle || !panel) return;
+
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute("aria-expanded", String(open));
+      panel.classList.toggle("hidden", !open);
+    };
+
+    toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+    panel.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("keydown", (e) => e.key === "Escape" && setOpen(false));
+    // Close the panel if the viewport grows past the mobile breakpoint.
+    matchMedia("(min-width: 48rem)").addEventListener("change", (e) => e.matches && setOpen(false));
+  });
+</script>

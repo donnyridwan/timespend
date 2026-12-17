@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+/* Design tokens from the Figma file "Time $pent — Hero" */
+@theme {
+  --color-ink: #0a0a0a;
+  --color-pink: #feaff7;
+
+  --font-display: "Climate Crisis", "Arial Black", sans-serif;
+  --font-serif: "Caprasimo", Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    @apply bg-ink text-pink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-3 outline-pink;
+  }
+}
+
+/* Climate Crisis is a variable font; the design uses its "1979" (boldest) setting. */
+@utility font-year-1979 {
+  font-variation-settings: "YEAR" 1979;
+}
