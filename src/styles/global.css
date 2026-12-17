@@ -47,6 +47,23 @@ html.anim-fallback #preloader {
   display: none;
 }
 
+/* Page-transition curtain: hidden unless a transition is running, or the page
+   was reached through one (then it covers the page from the first paint). */
+#transition-layer {
+  visibility: hidden;
+  clip-path: inset(100% 0 0 0);
+}
+
+html.is-entering #transition-layer {
+  visibility: visible;
+  clip-path: inset(0);
+}
+
+html:not(.js-anim) #transition-layer,
+html.anim-fallback #transition-layer {
+  display: none;
+}
+
 html:not(.js-anim) [data-cover],
 html.anim-fallback [data-cover] {
   display: none;

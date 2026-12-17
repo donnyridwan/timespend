@@ -2,16 +2,30 @@
 import "../styles/global.css";
 import Preloader from "../components/Preloader.astro";
 import Cursor from "../components/Cursor.astro";
+import TransitionLayer from "../components/TransitionLayer.astro";
 
 interface Props {
   title?: string;
   description?: string;
+  /** Path to a 1200×630 share image in /public. */
+  image?: string;
+  imageAlt?: string;
+  type?: "website" | "product";
+  /** Product price for og product tags (USD). */
+  price?: number;
 }
 
 const {
   title = "Time $pent — Streetwear",
   description = "Streetwear for people who know every minute counts. Silk-lined hoods, rhinestone details and limited drops.",
+  image = "/og/home.jpg",
+  imageAlt = "Time $pent — streetwear for people who know every minute counts",
+  type = "website",
+  price,
 } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
 ---
 
 <!doctype html>
@@ -21,6 +35,34 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <title>{title}</title>
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#0a0a0a" />
+
+    <!-- Open Graph / link previews -->
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="Time $pent" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta property="og:locale" content="en_US" />
+    {
+      price !== undefined && (
+        <>
+          <meta property="product:price:amount" content={price.toFixed(2)} />
+          <meta property="product:price:currency" content="USD" />
+        </>
+      )
+    }
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={imageAlt} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -38,6 +80,8 @@ const {
         root.classList.add("js-anim");
         try {
           if (sessionStorage.getItem("ts-preloaded")) root.classList.add("skip-preloader");
+          // Arrived through a page transition: start under the curtain.
+          if (sessionStorage.getItem("ts-transition")) root.classList.add("is-entering", "skip-preloader");
         } catch (e) {}
         if (!root.classList.contains("skip-preloader") && "scrollRestoration" in history) {
           history.scrollRestoration = "manual";
@@ -51,8 +95,12 @@ const {
   </head>
   <body class="min-h-screen">
     <Preloader />
+    <TransitionLayer />
     <Cursor />
-    <slot />
+    <!-- #page is what sinks back during a page transition -->
+    <div id="page">
+      <slot />
+    </div>
     <script>
       import "../scripts/animations/main";
     </script>

@@ -7,7 +7,7 @@ import BuyPanel from "../../components/pdp/BuyPanel.astro";
 import Story from "../../components/pdp/Story.astro";
 import CompleteTheLook from "../../components/pdp/CompleteTheLook.astro";
 import Footer from "../../components/Footer.astro";
-import { getProduct, products, type Product } from "../../data/products";
+import { formatPrice, getProduct, products, type Product } from "../../data/products";
 
 export const getStaticPaths = (() =>
   products.map((product) => ({ params: { slug: product.slug }, props: { product } }))) satisfies GetStaticPaths;
@@ -18,13 +18,22 @@ interface Props {
 
 const { product } = Astro.props;
 const paired = product.pairing ? getProduct(product.pairing.slug) : undefined;
+// Share previews read best short: headline + first sentence of the copy.
+const firstSentence = (text: string) => text.match(/^.*?[.!?](\s|$)/)?.[0].trim() ?? text;
 ---
 
-<Layout title={`${product.name} — Time $pent`} description={`${product.headline} ${product.description}`}>
+<Layout
+  title={`${product.name} — Time $pent`}
+  description={`${product.headline} ${firstSentence(product.description)}`}
+  image={`/og/${product.slug}.jpg`}
+  imageAlt={`${product.name} — ${formatPrice(product.price)}`}
+  type="product"
+  price={product.price}
+>
   <Navigation current="Shop" />
 
   <!-- Gallery 780 / buy panel 588 at 1440 (Figma); stacked below lg -->
-  <main class="grid gap-8 px-4 pt-4 pb-20 sm:px-6 lg:grid-cols-[780fr_588fr] lg:gap-6 lg:pb-[120px]">
+  <main class="grid gap-8 px-4 pt-4 pb-20 sm:px-6 lg:grid-cols-[780fr_588fr] lg:items-start lg:gap-6 lg:pb-[120px]">
     <Gallery images={product.gallery} />
     <BuyPanel product={product} />
   </main>

@@ -35,6 +35,11 @@ function initBuyPanel() {
   const panel = document.querySelector<HTMLElement>("[data-pdp]");
   if (!panel) return;
 
+  // Feed the panel height to CSS for the sticky offset (changes when accordions open).
+  new ResizeObserver(([entry]) => {
+    panel.style.setProperty("--panel-h", `${Math.ceil(entry.borderBoxSize[0].blockSize)}px`);
+  }).observe(panel);
+
   const price = Number(panel.dataset.price);
   const qtyEl = panel.querySelector<HTMLOutputElement>("[data-qty]");
   const dec = panel.querySelector<HTMLButtonElement>("[data-qty-dec]");

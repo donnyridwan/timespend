@@ -11,7 +11,16 @@ const reassurance = ["Secure checkout", "Ships in protective packaging", "Easy s
 ---
 
 <!-- @container: the title scales with the panel width (72px at 588px, per Figma). -->
-<div class="@container min-w-0" data-pdp data-price={product.price}>
+<!--
+  lg: sticky beside the gallery. The panel is taller than the screen, so it scrolls
+  with the page until its bottom is in view, then stays put while the photos keep
+  moving (--panel-h is measured in scripts/site.ts; without JS it sticks at the top).
+-->
+<div
+  class="@container min-w-0 lg:sticky lg:top-[min(99px,calc(100vh-var(--panel-h,0px)-24px))]"
+  data-pdp
+  data-price={product.price}
+>
   <a href="/#shop" class="link-hover font-sans text-[13px] font-medium">← Back to shop</a>
 
   <p class="pt-7 font-sans text-xs font-bold tracking-[0.72px] whitespace-pre-wrap uppercase">{product.eyebrow}</p>

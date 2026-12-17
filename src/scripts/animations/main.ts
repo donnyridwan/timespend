@@ -9,6 +9,7 @@ import { initCards } from "./cards";
 import { initReveals } from "./reveal";
 import { initCursor } from "./cursor";
 import { initMenu } from "./menu";
+import { initPageTransitions, playEnter } from "./transition";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -26,6 +27,7 @@ if (!reduced) void boot();
 async function boot() {
   const lenis = initLenis();
   initCursor();
+  initPageTransitions(lenis);
 
   await fontsReady(2500);
 
@@ -40,6 +42,12 @@ async function boot() {
     cards.start(hero ? 0.6 : 0.3);
     reveals.start(0.3);
   };
+
+  if (root.classList.contains("is-entering")) {
+    await playEnter();
+    startPage();
+    return;
+  }
 
   if (root.classList.contains("skip-preloader")) {
     startPage();

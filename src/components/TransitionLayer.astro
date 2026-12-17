@@ -1,0 +1,12 @@
+---
+/**
+ * Curtain shown between pages: rises from the bottom on exit, keeps covering the
+ * next page while it boots, then lifts off the top. Pink so it reads against the
+ * dark page; the wordmark letters slide up from their masks.
+ */
+import SplitLetters from "./SplitLetters.astro";
+---
+
+<div id="transition-layer" class="fixed inset-0 z-[55] grid place-items-center bg-pink text-ink" aria-hidden="true">
+  <SplitLetters text="TIME $PENT" class="max-w-[14rem] font-display font-year-1979 text-[min(7vw,2.25rem)] leading-[0.92]" />
+</div>
